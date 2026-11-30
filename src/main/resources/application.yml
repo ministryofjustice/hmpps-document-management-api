@@ -119,4 +119,4 @@ springdoc:
   swagger-ui:
     enabled: false
     filter: true
-    version: 5.35.0
+    version: 5.35.1
