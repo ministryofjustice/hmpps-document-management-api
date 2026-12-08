@@ -76,6 +76,8 @@ generic-prometheus-alerts:
 
 clamav:
   replicaCount: 3
+  clamd:
+    maxFiles: 15000
   resources:
     requests:
       cpu: 1000m
