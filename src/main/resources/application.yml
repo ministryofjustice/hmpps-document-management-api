@@ -118,5 +118,3 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
-    filter: true
-    version: 5.35.1
