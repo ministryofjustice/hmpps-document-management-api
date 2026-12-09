@@ -47,3 +47,8 @@ s3ImgSync:
   container:
     name: cross-service-s3-img-sync
     image: ghcr.io/ministryofjustice/hmpps-devops-tools:sha-994f439
+
+clamav:
+  clamd:
+    maxFiles: 20000
+
