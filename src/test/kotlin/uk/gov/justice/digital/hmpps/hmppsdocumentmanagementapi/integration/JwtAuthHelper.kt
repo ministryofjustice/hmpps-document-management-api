@@ -1,7 +1,10 @@
 package uk.gov.justice.digital.hmpps.hmppsdocumentmanagementapi.integration
 
-import io.jsonwebtoken.Jwts
-import io.jsonwebtoken.Jwts.SIG
+import com.nimbusds.jose.JWSAlgorithm
+import com.nimbusds.jose.JWSHeader
+import com.nimbusds.jose.crypto.RSASSASigner
+import com.nimbusds.jwt.JWTClaimsSet
+import com.nimbusds.jwt.SignedJWT
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Primary
 import org.springframework.http.HttpHeaders
@@ -62,12 +65,13 @@ class JwtAuthHelper {
     .also { roles?.let { roles -> it["authorities"] = roles } }
     .also { scope?.let { scope -> it["scope"] = scope } }
     .let {
-      Jwts.builder()
-        .id(jwtId)
+      val claims = JWTClaimsSet.Builder()
+        .jwtID(jwtId)
         .subject(subject)
-        .claims(it.toMap())
-        .expiration(Date(System.currentTimeMillis() + expiryTime.toMillis()))
-        .signWith(keyPair.private, SIG.RS256)
-        .compact()
+        .expirationTime(Date(System.currentTimeMillis() + expiryTime.toMillis()))
+      it.forEach { (name, value) -> claims.claim(name, value) }
+      SignedJWT(JWSHeader(JWSAlgorithm.RS256), claims.build())
+        .apply { sign(RSASSASigner(keyPair.private)) }
+        .serialize()
     }
 }
