@@ -31,7 +31,7 @@ generic-prometheus-alerts:
   businessHoursOnly: true
 
 s3Sync:
-  enabled: true
+  enabled: false
   schedule: 0 0 * * 1
   serviceAccountName: hmpps-document-management-preprod-cross-service
   sourceBucket: cloud-platform-f548ea4a5da62a1d1dff02ad6e1e2d42
@@ -40,7 +40,7 @@ s3Sync:
       image: ghcr.io/ministryofjustice/hmpps-devops-tools:sha-994f439
 
 s3ImgSync:
-  enabled: true
+  enabled: false
   schedule: 0 0 * * 1
   serviceAccountName: hmpps-document-management-preprod-cross-service
   sourceBucket: cloud-platform-86ce211134a73df3c03f1a87c1dbf0a7
